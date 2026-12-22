@@ -2,19 +2,18 @@
 
 namespace App\Services;
 
-use App\Support\DefectSwitch;
 use InvalidArgumentException;
 
 class ScheduleConflictChecker
 {
     /**
-     * @param  array<int, array{weekday: int, start_time: string, end_time: string}>  $registeredSlots
-     * @param  array{weekday: int, start_time: string, end_time: string}  $candidate
+     * @param array<int, array{weekday: int, start_time: string, end_time: string}> $registeredSlots
+     * @param array{weekday: int, start_time: string, end_time: string} $candidate
      */
     public function hasConflict(array $registeredSlots, array $candidate): bool
     {
-        $candidateStart = $this->toMinutes($candidate['start_time']);
-        $candidateEnd = $this->toMinutes($candidate['end_time']);
+        $candidateStart = $this->toSeconds($candidate['start_time']);
+        $candidateEnd = $this->toSeconds($candidate['end_time']);
         if ($candidateEnd <= $candidateStart) {
             throw new InvalidArgumentException('Thời gian kết thúc phải sau thời gian bắt đầu.');
         }
@@ -24,17 +23,13 @@ class ScheduleConflictChecker
                 continue;
             }
 
-            $slotStart = $this->toMinutes($slot['start_time']);
-            $slotEnd = $this->toMinutes($slot['end_time']);
+            $slotStart = $this->toSeconds($slot['start_time']);
+            $slotEnd = $this->toSeconds($slot['end_time']);
             if ($slotEnd <= $slotStart) {
                 throw new InvalidArgumentException('Lịch học hiện có chứa khoảng thời gian không hợp lệ.');
             }
 
-            $overlaps = (new DefectSwitch)->active('unit_schedule_touching_conflict')
-                ? $slotStart <= $candidateEnd && $slotEnd >= $candidateStart
-                : $slotStart < $candidateEnd && $slotEnd > $candidateStart;
-
-            if ($overlaps) {
+            if ($slotStart < $candidateEnd && $slotEnd > $candidateStart) {
                 return true;
             }
         }
@@ -42,14 +37,17 @@ class ScheduleConflictChecker
         return false;
     }
 
-    private function toMinutes(string $time): int
+    private function toSeconds(string $time): int
     {
         if (! preg_match('/^(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d)?$/', $time)) {
             throw new InvalidArgumentException("Thời gian không hợp lệ: {$time}");
         }
 
-        [$hour, $minute] = array_map('intval', array_slice(explode(':', $time), 0, 2));
+        $parts = array_map('intval', explode(':', $time));
+        $hour = $parts[0];
+        $minute = $parts[1];
+        $second = $parts[2] ?? 0;
 
-        return $hour * 60 + $minute;
+        return $hour * 3600 + $minute * 60 + $second;
     }
 }
