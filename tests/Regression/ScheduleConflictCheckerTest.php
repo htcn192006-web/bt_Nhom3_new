@@ -3,6 +3,7 @@
 namespace Tests\Unit;
 
 use App\Services\ScheduleConflictChecker;
+use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
@@ -29,13 +30,11 @@ class ScheduleConflictCheckerTest extends TestCase
                 ['weekday' => 2, 'start_time' => '08:00', 'end_time' => '10:00'],
                 false,
             ],
-
             'TC_SC_02 khac ngay nhung trung khung gio' => [
                 $lichDaDangKy,
                 ['weekday' => 3, 'start_time' => '08:00', 'end_time' => '10:00'],
                 false,
             ],
-
             'TC_SC_03 cung ngay cach xa nhau' => [
                 $lichDaDangKy,
                 ['weekday' => 2, 'start_time' => '13:00', 'end_time' => '15:00'],
@@ -48,7 +47,6 @@ class ScheduleConflictCheckerTest extends TestCase
                 ['weekday' => 2, 'start_time' => '10:00', 'end_time' => '12:00'],
                 false,
             ],
-
             'TC_SC_05 tiep giap truoc' => [
                 $lichDaDangKy,
                 ['weekday' => 2, 'start_time' => '06:00', 'end_time' => '08:00'],
@@ -61,7 +59,6 @@ class ScheduleConflictCheckerTest extends TestCase
                 ['weekday' => 2, 'start_time' => '09:00', 'end_time' => '11:00'],
                 true,
             ],
-
             'TC_SC_07 nam hoan toan ben trong lich da dang ky' => [
                 $lichDaDangKy,
                 ['weekday' => 2, 'start_time' => '08:30', 'end_time' => '09:30'],
