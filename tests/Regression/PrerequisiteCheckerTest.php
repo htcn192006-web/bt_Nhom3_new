@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Unit;
+namespace Tests\Regression;
 
 use App\Services\PrerequisiteChecker;
 use PHPUnit\Framework\Attributes\DataProvider;

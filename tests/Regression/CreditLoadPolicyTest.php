@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Unit;
+namespace Tests\Regression;
 
 use App\Services\CreditLoadPolicy;
 use PHPUnit\Framework\Attributes\DataProvider;
