@@ -1,0 +1,2 @@
+﻿
+Fatal error: Cannot declare class Tests\Unit\CreditLoadPolicyTest, because the name is already in use in C:\Users\Admin\.copilot\repos\copilot-worktrees\bt_Nhom3_new\nguyenthitrucly1806-pr..158db21f\tests\Regression\CreditLoadPolicyTest.php on line 9
