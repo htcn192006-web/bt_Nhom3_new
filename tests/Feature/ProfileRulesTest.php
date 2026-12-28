@@ -95,7 +95,7 @@ class ProfileRulesTest extends TestCase
     }
 
     /** TC_1 (PF04): Biên độ dài email 254 (pass) và 255 (fail) */
-    public function test_tc_11_email_length_boundary_254_and_255(): void
+    public function test_tc_1_email_length_boundary_254_and_255(): void
 {
     // (a) Đúng chuẩn mssv@stl.test (hợp lệ, <= 254 ký tự) -> lưu/giữ hợp lệ, không lỗi
     $this->actingAs($this->userA)
@@ -123,7 +123,7 @@ class ProfileRulesTest extends TestCase
 }
 
     /** TC_2 (PF04): Email rỗng (0 ký tự) và trùng SV_B (030240240187@stl.test) không phân biệt hoa/thường */
-    public function test_tc_12_email_empty_and_case_insensitive_unique(): void
+    public function test_tc_2_email_empty_and_case_insensitive_unique(): void
     {
         // (a) Biên dưới: rỗng
         $this->actingAs($this->userA)
@@ -149,7 +149,7 @@ class ProfileRulesTest extends TestCase
     }
 
     /** TC_3 (PF04): Đổi hoa/thường trên chính email 030240240190@stl.test và đồng nhất tài khoản */
-    public function test_tc_13_email_casing_update_stays_consistent(): void
+    public function test_tc_3_email_casing_update_stays_consistent(): void
     {
         $casedEmail = '030240240190@STL.TEST';
 
@@ -171,7 +171,7 @@ class ProfileRulesTest extends TestCase
     }
 
     /** TC_4 (PF05): Biên độ dài SĐT liên hệ (9, 10, 11 chữ số) */
-    public function test_tc_14_phone_length_boundary_9_10_11(): void
+    public function test_tc_4_phone_length_boundary_9_10_11(): void
     {
         // (a) 9 số -> fail
         $this->actingAs($this->userA)
@@ -204,7 +204,7 @@ class ProfileRulesTest extends TestCase
     }
 
     /** TC_5 (PF05): Biên ký tự đầu không phải 0 và ký tự không phải số */
-    public function test_tc_15_phone_leading_digit_and_non_numeric(): void
+    public function test_tc_5_phone_leading_digit_and_non_numeric(): void
     {
         foreach (['1912345678', '091234567a'] as $invalidPhone) {
             $this->actingAs($this->userA)
@@ -219,7 +219,7 @@ class ProfileRulesTest extends TestCase
     }
 
     /** TC_6 (PF06): Ưu tiên email khi SĐT rỗng (0 ký tự) */
-    public function test_tc_16_preferred_email_allows_empty_phone(): void
+    public function test_tc_6_preferred_email_allows_empty_phone(): void
     {
         $this->actingAs($this->userA)
             ->patch(route('profile.update'), [
@@ -237,7 +237,7 @@ class ProfileRulesTest extends TestCase
     }
 
     /** TC_7 (PF06): Ưu tiên phone với SĐT rỗng (fail) và hợp lệ (pass) */
-    public function test_tc_17_preferred_phone_requires_valid_phone(): void
+    public function test_tc_7_preferred_phone_requires_valid_phone(): void
     {
         // (a) Rỗng -> fail
         $this->actingAs($this->userA)
@@ -263,7 +263,7 @@ class ProfileRulesTest extends TestCase
     }
 
     /** TC_8 (PF06): Từ chối giá trị preferred_contact ngoài tập cho phép */
-    public function test_tc_18_rejects_invalid_preferred_contact_value(): void
+    public function test_tc_8_rejects_invalid_preferred_contact_value(): void
     {
         $response = $this->actingAs($this->userA)
             ->patch(route('profile.update'), [
@@ -277,7 +277,7 @@ class ProfileRulesTest extends TestCase
     }
 
     /** TC_9 (PF07): Biên độ dài họ tên liên hệ khẩn cấp (100 pass / 101 fail) */
-    public function test_tc_19_emergency_contact_name_boundary_100_and_101(): void
+    public function test_tc_9_emergency_contact_name_boundary_100_and_101(): void
     {
         // (a) 100 ký tự -> pass
         $this->actingAs($this->userA)
@@ -304,7 +304,7 @@ class ProfileRulesTest extends TestCase
     }
 
     /** TC_10 (PF07): Đồng bộ rỗng/đủ của người liên hệ khẩn cấp */
-    public function test_tc_20_emergency_contact_sync_rules(): void
+    public function test_tc_10_emergency_contact_sync_rules(): void
     {
         // (a) Cả hai rỗng -> pass
         $this->actingAs($this->userA)
@@ -348,7 +348,7 @@ class ProfileRulesTest extends TestCase
     }
 
     /** TC_11 (PF08): Biên độ dài địa chỉ (0, 255 pass; 256 fail) */
-    public function test_tc_21_address_length_boundary_0_255_256(): void
+    public function test_tc_11_address_length_boundary_0_255_256(): void
     {
         // (a) 0 ký tự -> pass
         $this->actingAs($this->userA)
@@ -381,7 +381,7 @@ class ProfileRulesTest extends TestCase
     }
 
     /** TC_12 (PF09): Không lưu bán phần (rollback) khi có trường vi phạm biên */
-    public function test_tc_22_atomic_update_rolls_back_on_boundary_violation(): void
+    public function test_tc_12_atomic_update_rolls_back_on_boundary_violation(): void
     {
         $addr255 = str_repeat('A', 255);
         $email255 = $this->validEmailOfLength(254) . 'x';
