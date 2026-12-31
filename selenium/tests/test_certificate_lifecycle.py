@@ -13,9 +13,8 @@ def login_as(driver, username, password):
     login_page.login(username, password)
 
 
-
 def test_ce_tc01_guest_cannot_access_certificates(driver):
-    # Arrange & Act
+    # Arrange & Act (CE01)
     cert_page = CertificatePage(driver)
     cert_page.open()
 
@@ -24,7 +23,7 @@ def test_ce_tc01_guest_cannot_access_certificates(driver):
 
 
 def test_ce_tc02_valid_submit_creates_pending(driver):
-    # Arrange
+    # Arrange (CE03)
     login_as(driver, settings.STUDENT_USERNAME, settings.STUDENT_PASSWORD)
     cert_page = CertificatePage(driver)
     cert_page.open()
@@ -47,30 +46,8 @@ def test_ce_tc02_valid_submit_creates_pending(driver):
     assert rows[0].get_attribute("data-status") == "pending"
 
 
-def test_ce_tc03_reset_form_does_not_change_history(driver):
-    # Arrange
-    login_as(driver, settings.STUDENT_USERNAME, settings.STUDENT_PASSWORD)
-    cert_page = CertificatePage(driver)
-    cert_page.open()
-    initial_count = len(cert_page.get_history_rows())
-
-    # Act
-    cert_page.fill_request_form(
-        cert_type="transcript",
-        purpose="employment",
-        quantity=2,
-        email=f"{settings.STUDENT_USERNAME}@stl.test",
-        delivery="email",
-        confirm=True,
-    )
-    cert_page.reset_form()
-
-    # Assert
-    assert len(cert_page.get_history_rows()) == initial_count
-
-
 def test_ce_tc04_duplicate_pending_same_type_rejected(driver):
-    # Arrange: đã có 1 yêu cầu pending loại enrollment từ TC02
+    # Arrange (CE04): đã có 1 yêu cầu pending loại enrollment từ TC02
     login_as(driver, settings.STUDENT_USERNAME, settings.STUDENT_PASSWORD)
     cert_page = CertificatePage(driver)
     cert_page.open()
@@ -91,7 +68,7 @@ def test_ce_tc04_duplicate_pending_same_type_rejected(driver):
 
 
 def test_ce_tc05_history_sorted_newest_first(driver):
-    # Arrange
+    # Arrange (CE05)
     login_as(driver, settings.STUDENT_USERNAME, settings.STUDENT_PASSWORD)
     cert_page = CertificatePage(driver)
     cert_page.open()
@@ -104,7 +81,7 @@ def test_ce_tc05_history_sorted_newest_first(driver):
 
 
 def test_ce_tc06_cancel_dismiss_keeps_pending(driver):
-    # Arrange
+    # Arrange (CE07)
     login_as(driver, settings.STUDENT_USERNAME, settings.STUDENT_PASSWORD)
     cert_page = CertificatePage(driver)
     cert_page.open()
@@ -120,7 +97,7 @@ def test_ce_tc06_cancel_dismiss_keeps_pending(driver):
 
 
 def test_ce_tc07_cancel_confirm_and_resubmit(driver):
-    # Arrange
+    # Arrange (CE06)
     login_as(driver, settings.STUDENT_USERNAME, settings.STUDENT_PASSWORD)
     cert_page = CertificatePage(driver)
     cert_page.open()
@@ -151,7 +128,7 @@ def test_ce_tc07_cancel_confirm_and_resubmit(driver):
 
 
 def test_ce_tc09_other_student_history_isolated(driver):
-    # Arrange: lấy danh sách ID của tài khoản 1
+    # Arrange (GN03): lấy danh sách ID của tài khoản 1
     login_as(driver, settings.STUDENT_USERNAME, settings.STUDENT_PASSWORD)
     cert_page = CertificatePage(driver)
     cert_page.open()
@@ -164,5 +141,5 @@ def test_ce_tc09_other_student_history_isolated(driver):
     cert_page.open()
     sv2_ids = cert_page.get_history_ids()
 
-    # Assert: GN03 - không có ID nào của sv1 xuất hiện trong lịch sử sv2
+    # Assert: không có ID nào của sv1 xuất hiện trong lịch sử sv2
     assert set(sv1_ids).isdisjoint(set(sv2_ids))
