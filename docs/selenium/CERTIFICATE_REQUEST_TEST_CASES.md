@@ -1,36 +1,41 @@
 # Bộ test case Selenium — Đăng nhập và giấy xác nhận
 
-## Cơ sở và giới hạn
+## Cơ sở kỳ vọng
 
-Các Expected Result dưới đây được đối chiếu với hành vi hiện có trong `routes/web.php`, `AuthController`, `CertificateRequestController`, `CertificateRequestService`, `CertificateRequest`, migration `certificate_requests` và các Blade view. Trong snapshot này không tìm thấy tài liệu SRS Bài 2 riêng (README có tham chiếu tới các tài liệu bài 2 nhưng các file đó không có trong repo). Vì vậy đây là trace theo contract trong mã nguồn, chưa phải xác nhận đầy đủ với SRS chính thức. Không suy diễn thêm kết quả ngoài những hành vi thể hiện trong mã.
+Expected Result bám theo SRS chính thức do người dùng cung cấp: `ktpm/SRS_BAI_2_DangNhap_GiayXacNhan.docx` trong archive `ktpm.rar`. SRS quy định hành vi hộp đen ở `/login` và `/certificates`; các dòng dưới đây không điều chỉnh kết quả để khớp lỗi có chủ ý trong defect pack. Mã kiểm thử nằm trong `selenium/tests/test_login.py` và `selenium/tests/test_certificates.py`; trace SRS-to-code ở [traceability matrix](TRACEABILITY_MATRIX.md).
 
-Tất cả tài khoản/địa chỉ email dùng trong ca chạy là dữ liệu giả do `SeleniumTestSeeder` tạo ra trong DB Selenium chuyên biệt; không sử dụng danh sách sinh viên nhập sẵn.
+Mọi tài khoản và email kiểm thử là synthetic (`.test`) do `SeleniumTestSeeder` tạo chỉ trên database Selenium riêng. Không dùng tài khoản sinh viên đã import.
 
-## Login
+## Đăng nhập
 
-| ID | Mục tiêu / dữ liệu | Bước thực hiện | Expected Result theo mã nguồn |
-|---|---|---|---|
-| LG01 | Trang đăng nhập và kiểu che mật khẩu | Mở `/login`; kiểm tra form, username, password, nút gửi và thuộc tính `type` | Các control hiển thị; password có `type=password`. |
-| LG02 | Bỏ trống cả hai trường | Gửi form rỗng | Ở lại trang đăng nhập; các trường username/password được đánh dấu lỗi; thông báo xác thực bắt buộc xuất hiện. |
-| LG03 | Username dài 51 ký tự | Nhập username 51 ký tự và gửi | Bị từ chối với thông báo username tối đa 50 ký tự. |
-| LG04 | Password dài 51 ký tự | Nhập username hợp lệ về định dạng, password 51 ký tự và gửi | Bị từ chối với thông báo password tối đa 50 ký tự. |
-| LG05 | Đăng nhập bằng username đúng | Dùng `qa-student-001` và mật khẩu cấu hình cục bộ | Đăng nhập thành công và tới dashboard. |
-| LG06 | Đăng nhập bằng email đúng | Dùng email `.test` của fixture và mật khẩu cấu hình cục bộ | Đăng nhập thành công và tới dashboard. |
-| LG07 | Thông tin đăng nhập sai | Dùng username không có trong fixture và mật khẩu giả | Ở lại login, có thông báo lỗi; password không xuất hiện trong thông báo hoặc URL. |
+| ID | Dữ liệu / thao tác | Expected Result theo SRS |
+|---|---|---|
+| LG01 | Username/email rỗng; username/email dài 51 ký tự | Form không xác thực; lần lượt báo “Vui lòng nhập thông tin username” hoặc “Username có nhiều nhất 50 ký tự”. |
+| LG02 | Password rỗng; password dài 51 ký tự | Form không xác thực; lần lượt báo “Vui lòng nhập thông tin password” hoặc “Password có nhiều nhất 50 ký tự”. |
+| LG03 | Thiếu username/password hoặc vượt giới hạn | Không tạo session; thông báo tương ứng hiển thị trên trang đăng nhập với `role=alert`. |
+| LG04 | Sinh viên hợp lệ bằng username/email, gửi bằng nút/Enter | Tạo session và chuyển tới `/dashboard`. Bốn tổ hợp được tham số hóa. |
+| LG05 | Identity không tồn tại và username đúng nhưng mật khẩu sai | Không tạo session; cả hai trường hợp cùng hiển thị “Thông tin đăng nhập không hợp lệ.” |
+| LG06 | Chọn “Ghi nhớ phiên đăng nhập”, đóng rồi mở lại Chrome với cùng profile | Session còn dùng được và trang `/dashboard` không chuyển về login, trừ logout/hết hạn cookie. |
+| LG07 | Nhập password rồi gửi thông tin không hợp lệ | Ô password có `type=password`; password không xuất hiện trong URL hoặc thông báo lỗi. |
 
-## Giấy xác nhận và luồng chung
+## Giấy xác nhận
 
-| ID | Mục tiêu / dữ liệu | Bước thực hiện | Expected Result theo mã nguồn |
-|---|---|---|---|
-| CE01 | Trang đăng ký / lịch sử | Đăng nhập bằng tài khoản sinh viên; mở `/certificates` | Trang có form, bảng lịch sử và đúng các option loại giấy/mục đích hiện định nghĩa trong model. |
-| CE02 | Các trường bắt buộc | Xóa email, không chọn loại giấy/mục đích/hình thức nhận, không nhập số lượng, không xác nhận rồi gửi | Mỗi trường bắt buộc có thông báo lỗi; không tạo yêu cầu thành công. |
-| CE03 | Biên/kiểu số lượng | Gửi với số lượng `0`, `1.5` và `6`, các trường khác hợp lệ | Cả ba lần đều bị từ chối; số lượng phải là số nguyên từ 1 đến 5. |
-| CE04 | Email sai định dạng | Nhập `not-an-email`, các trường khác hợp lệ rồi gửi | Trường email có lỗi định dạng; không tạo yêu cầu. |
-| CE05 | Biên độ dài mục đích khác | Chọn “Mục đích khác”; gửi lần lượt 9 và 501 ký tự | Cả hai lần báo lỗi; yêu cầu tối thiểu 10 và tối đa 500 ký tự sau khi bỏ khoảng trắng hai đầu. |
-| CE06 | Tạo yêu cầu hợp lệ | Tạo giấy học phí, mục đích hợp lệ, số lượng 1, email `.test`, chọn hình thức nhận và xác nhận | Có thông báo `CERT_REQUEST_CREATED`; yêu cầu mới xuất hiện trong lịch sử với trạng thái chờ xử lý. |
-| CE07 | Trùng yêu cầu đang chờ | Gửi thêm loại giấy đang có yêu cầu `SELENIUM-PENDING-001` ở trạng thái pending | Bị từ chối với mã `CERT_REQUEST_DUPLICATE`; không tạo yêu cầu thứ hai cùng loại đang chờ. |
-| GN01 | Chưa đăng nhập | Mở trực tiếp `/certificates` | Middleware auth chuyển người dùng về `/login`. |
-| GN02 | Hủy yêu cầu pending | Trong lịch sử, mở hủy với `SELENIUM-PENDING-001`, xác nhận | Yêu cầu chuyển thành `cancelled`, vẫn còn trong lịch sử và không còn nút hủy. |
-| GN03 | Cô lập lịch sử giữa hai sinh viên | Đăng nhập bằng `qa-student-002`, mở trang giấy xác nhận | Lịch sử không hiển thị yêu cầu của `qa-student-001`; fixture thứ hai có lịch sử rỗng. |
+| ID | Dữ liệu / thao tác | Expected Result theo SRS |
+|---|---|---|
+| CE01 | Guest, user không phải student, student có thêm `student_id` giả trong POST | Chỉ student được truy cập và gửi. Server lấy student từ session; input `student_id` của client không thay đổi chủ sở hữu. |
+| CE02 | Trạng thái/giá trị ban đầu; mọi field: loại giấy, mục đích, mục đích khác (thiếu, 9 và 501 Unicode), số lượng (thiếu, 0, 1.5, 6), email (thiếu/sai), hình thức nhận (thiếu/sai), checkbox xác nhận | Select/radio option khớp SRS, ban đầu chưa chọn; lỗi cạnh đúng field có mã SRS `CERT_*`; không tạo bản ghi. Khi một field sai, các giá trị hợp lệ khác được giữ lại. Chọn lại mục đích khác làm mất nội dung cũ; “Nhập lại” khôi phục giá trị ban đầu và không đổi history. |
+| CE03 | Form hợp lệ với nội dung `other` có 10 ký tự Unicode sau trim và thêm `student_id` giả; thêm case biên quantity 5 và nội dung 500 Unicode chars | Tạo đúng một yêu cầu, `pending`, chuyển về danh sách và hiện `CERT_REQUEST_CREATED`; history hiển thị mã sinh viên từ session, dữ liệu request đã trim và đúng các field đã gửi. |
+| CE04 | Gửi loại giấy đã có pending request | Bị từ chối với `CERT_REQUEST_DUPLICATE`, không tạo dòng thứ hai. Tính đồng thời của nhiều request được ghi là chưa được kiểm chứng bằng Selenium; xem [traceability](TRACEABILITY_MATRIX.md). |
+| CE05 | Student có các history row với created_at mới/cũ và hai row cùng timestamp | Chỉ hiển thị đúng field của SRS; sắp xếp `created_at DESC`, tie-break `id DESC`. Fixture tạo timestamp bằng nhau để kiểm tra tie-break. |
+| CE06 | Student thứ ba tạo, hủy pending, rồi gửi lại cùng loại | Hủy hiện `CERT_REQUEST_CANCELLED`, chuyển thành `cancelled` nhưng còn trong history; có thể đăng ký lại loại đó. |
+| CE07 | Hủy request completed; student khác hủy request pending; nhấn “Không” trong dialog | Request không-pending trả `CERT_CANCEL_NOT_ALLOWED`; request của người khác trả HTTP 404; “Không” đóng dialog nhưng không đổi trạng thái. |
 
-`CE03` có ba giá trị, `CE05` có hai; 17 mã case tương ứng 20 lần thực thi khi chạy đầy đủ.
+## Quy định chung
+
+| ID | Kiểm tra | Expected Result theo SRS |
+|---|---|---|
+| GN01 | Gửi form không hợp lệ | Trả lại trang web có thông báo rõ ràng. |
+| GN02 | Kiểm tra thông báo validation hiển thị | Thông báo hiện trên giao diện, dễ đọc và được nhận diện bằng `role=alert`. |
+| GN03 | Sinh viên thứ hai xem history | Không nhìn thấy request của sinh viên thứ nhất. |
+
+Tổng cộng **17 mã case**; các tổ hợp dữ liệu tham số hóa được thống kê riêng trong [execution report](TEST_EXECUTION_REPORT.md). SRS không yêu cầu email được gửi hoặc quy trình duyệt request; các chức năng đó không thuộc phạm vi.

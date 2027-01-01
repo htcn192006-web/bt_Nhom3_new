@@ -2,7 +2,7 @@
 
 ## Phạm vi và nguồn kỳ vọng
 
-Bộ Selenium/POM bao phủ đăng nhập và đăng ký giấy xác nhận sinh viên. Mã case: `LG01`–`LG07`, `CE01`–`CE07`, `GN01`–`GN03`. Expected Result được đối chiếu với routes, views, controllers, service, model constants và database schema của Laravel. Snapshot repo không có tài liệu SRS Bài 2 riêng; báo cáo ghi rõ giới hạn này, không tuyên bố đã được sign-off theo SRS.
+Bộ Selenium/POM bao phủ giao diện hộp đen `/login` và `/certificates` theo SRS Bài 2 chính thức do người dùng cung cấp (`ktpm/SRS_BAI_2_DangNhap_GiayXacNhan.docx` trong archive). Mã case: `LG01`–`LG07`, `CE01`–`CE07`, `GN01`–`GN03`. Expected Result giữ nguyên yêu cầu SRS, không điều chỉnh để khớp defect pack. Traceability và các sai khác tĩnh có điều kiện ở `docs/selenium/TRACEABILITY_MATRIX.md` và `docs/selenium/BUG_LOG.md`.
 
 ## Yêu cầu môi trường
 
@@ -22,7 +22,7 @@ Bộ Selenium/POM bao phủ đăng nhập và đăng ký giấy xác nhận sinh
    ```
 
    Nếu `.env` đã tồn tại, không ghi đè bằng lệnh `Copy-Item`.
-2. Cấu hình `.env` ở root Laravel với `DB_DATABASE` là tên database riêng ở trên và mật khẩu cục bộ `SELENIUM_TEST_PASSWORD` / `SELENIUM_SECOND_TEST_PASSWORD`. Không dùng database chung, production hoặc có dữ liệu cá nhân. Không đưa `.env` vào Git.
+2. Cấu hình `.env` ở root Laravel với `DB_DATABASE` là tên database riêng ở trên, `LAB_DEFECT_PACK=reference`, và mật khẩu cục bộ `SELENIUM_TEST_PASSWORD`, `SELENIUM_SECOND_TEST_PASSWORD`, `SELENIUM_THIRD_TEST_PASSWORD`, `SELENIUM_STAFF_PASSWORD`. `reference` chạy baseline theo SRS; `.env.example` mặc định chọn `classroom`, có thể bật các defect có chủ ý khiến test LG05/CE02 fail theo expected của SRS. Không dùng database chung, production hoặc có dữ liệu cá nhân. Không đưa `.env` vào Git.
 3. Xác nhận cấu hình database trỏ đúng database Selenium riêng, chạy migration rồi chỉ seed tài khoản QA giả:
 
    ```powershell
@@ -31,8 +31,8 @@ Bộ Selenium/POM bao phủ đăng nhập và đăng ký giấy xác nhận sinh
    php artisan db:seed --class="Database\Seeders\SeleniumTestSeeder"
    ```
 
-   Seeder từ chối môi trường production và mọi database ngoài hai tên đã nêu. Seeder tạo `qa-student-001`, `qa-student-002` với email `.test` và tên giả. Chạy lại sẽ chỉ reset certificate requests của hai tài khoản giả này; không gọi `DatabaseSeeder`, không chạm tới tài khoản nhập sẵn.
-4. Copy `selenium\.env.example` thành `selenium\.env`, cấu hình `BASE_URL`, `HEADLESS`, username/password của hai tài khoản giả cùng email `.test`. Hai file `.env` cục bộ phải dùng cùng password. Không commit `.env`.
+   Seeder từ chối môi trường production và mọi database ngoài hai tên đã nêu. Seeder tạo `qa-student-001`–`003`, một user `qa-staff-001` không phải sinh viên, email `.test`, tên giả và history mẫu. Chạy lại sẽ reset certificate requests của ba tài khoản synthetic; không gọi `DatabaseSeeder`, không chạm tới tài khoản nhập sẵn.
+4. Copy `selenium\.env.example` thành `selenium\.env`, cấu hình `BASE_URL`, `HEADLESS`, username/password/email cho ba tài khoản student và password cho non-student synthetic account. Các password trong hai file `.env` cục bộ phải khớp. Không commit `.env`.
 5. Mở cửa sổ PowerShell khác và chạy ứng dụng:
 
    ```powershell
@@ -58,7 +58,7 @@ Bộ Selenium/POM bao phủ đăng nhập và đăng ký giấy xác nhận sinh
 - `SKIPPED`: chưa cấu hình tài khoản synthetic mà case yêu cầu.
 - `ERROR` / lỗi setup: browser, WebDriver, ứng dụng hoặc automation ngăn assertion hợp lệ. Không đổi nhãn thành lỗi nghiệp vụ hay pass.
 
-Không dùng sáu tài khoản sinh viên được import hoặc dữ liệu cá nhân cho các test này. Seeder chỉ tạo tài khoản synthetic `qa-student-*`. Reset bằng cách chạy lại seeder có guard trên database Selenium riêng; không chạy `migrate:fresh` trên database ứng dụng dùng chung/đang có dữ liệu. Artifacts nằm trong `selenium/reports/` và `selenium/evidence/`; file capture sinh ra được Git ignore. Trước khi giữ evidence, kiểm tra không có dữ liệu cá nhân, credentials, cookie phiên hoặc token.
+Không dùng tài khoản sinh viên được import hoặc dữ liệu cá nhân cho các test này. Seeder chỉ tạo tài khoản synthetic `qa-student-*` và `qa-staff-001`. Reset bằng cách chạy lại seeder có guard trên database Selenium riêng; không chạy `migrate:fresh` trên database ứng dụng dùng chung/đang có dữ liệu. Artifacts nằm trong `selenium/reports/` và `selenium/evidence/`; file capture sinh ra được Git ignore. Trước khi giữ evidence, kiểm tra không có dữ liệu cá nhân, credentials, cookie phiên hoặc token.
 
 ## Tài liệu QA
 

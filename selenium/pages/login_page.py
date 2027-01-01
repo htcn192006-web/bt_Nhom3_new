@@ -1,4 +1,5 @@
 from selenium.webdriver.common.by import By
+from selenium.webdriver.common.keys import Keys
 
 from pages.base_page import BasePage
 from config.settings import LOGIN_URL, DASHBOARD_URL, TIMEOUT
@@ -39,10 +40,18 @@ class LoginPage(BasePage):
     def click_login(self):
         self.find_clickable("submit").click()
 
+    def submit_with_enter(self):
+        self.find_visible("password").send_keys(Keys.ENTER)
+
     def login(self, username, password):
         self.enter_username(username)
         self.enter_password(password)
         self.click_login()
+
+    def enable_remember_me(self):
+        checkbox = self.find_visible("remember")
+        if not checkbox.is_selected():
+            checkbox.click()
 
     def is_dashboard(self):
         return self.wait.until(
