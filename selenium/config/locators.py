@@ -11,10 +11,11 @@ LOGIN = {
     "remember": "input[name='remember']",
     "submit": "[data-testid='login-submit']",
     "errors": "[data-testid='login-error']",
+    "form": "[data-testid='login-form']",
 }
 
 CERTIFICATE = {
-   
+    "form": "[data-testid='certificate-request-form']",
     "type": "[data-testid='certificate-type']",
     "purpose": "[data-testid='purpose']",
     "other_purpose": "[data-testid='other-purpose']",
@@ -24,6 +25,13 @@ CERTIFICATE = {
     "confirmation": "[data-testid='confirm-information']",
     "submit": "[data-testid='submit-request']",
     "reset": "[data-testid='reset-form']",
-    "history": ".panel-head h2",
-    "cancel": "[data-testid='confirm-cancel-button']",
+    "history": "[data-testid='request-history-table']",
+    "row": "[data-testid='request-row']",
+    "success": "[data-testid='success-message']",
+    "error": "[data-testid='error-message']",
+    "cancel_button": "[data-testid='cancel-request-button']",
+    "cancel_dialog": "[data-testid='cancel-confirmation-modal']",
+    "cancel_confirm": "[data-testid='confirm-cancel-button']",
+    "cancel_dismiss": "[data-testid='dismiss-cancel-button']",
+    "empty_history": "[data-testid='history-empty-message']",
 }

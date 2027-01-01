@@ -9,8 +9,9 @@ BASE_URL = os.getenv(
     "http://127.0.0.1:8000"
 )
 
-LOGIN_URL = f"{BASE_URL}/login"
+BASE_URL = BASE_URL.rstrip("/")
 
+LOGIN_URL = f"{BASE_URL}/login"
 CERTIFICATE_URL = f"{BASE_URL}/certificates"
 
 DASHBOARD_URL = f"{BASE_URL}/dashboard"
@@ -22,6 +23,7 @@ TIMEOUT = int(os.getenv("TIMEOUT", "10"))
 STUDENT_USERNAME = os.getenv("STUDENT_USERNAME", "")
 
 STUDENT_PASSWORD = os.getenv("STUDENT_PASSWORD", "")
+STUDENT_EMAIL = os.getenv("STUDENT_EMAIL", "")
 
 SECOND_STUDENT_USERNAME = os.getenv(
     "SECOND_STUDENT_USERNAME",
@@ -30,5 +32,10 @@ SECOND_STUDENT_USERNAME = os.getenv(
 
 SECOND_STUDENT_PASSWORD = os.getenv(
     "SECOND_STUDENT_PASSWORD",
+    ""
+)
+
+SECOND_STUDENT_EMAIL = os.getenv(
+    "SECOND_STUDENT_EMAIL",
     ""
 )
