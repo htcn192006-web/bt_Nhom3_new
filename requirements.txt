@@ -1,0 +1,4 @@
+selenium>=4.27,<5
+pytest>=8,<10
+pytest-html
+python-dotenv>=1,<2

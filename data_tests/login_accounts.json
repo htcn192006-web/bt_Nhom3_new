@@ -1,0 +1,14 @@
+
+{
+    "accounts": [
+        {
+            "id": "SV001",
+            "name": "Nguyễn Minh An",
+            "username": "sv001",
+            "email": "sv001@stl.test",
+            "password": "Lab@12345",
+            "role": "student",
+            "status": "active"
+        }
+    ]
+}

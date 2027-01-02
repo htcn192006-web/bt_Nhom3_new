@@ -1,0 +1,36 @@
+<html lang="vi"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="NlSHUkcBXc68byMezTWgQ24lUo6spDE9z8qmaAmf">
+    <title>Đăng nhập · UniPortal</title>
+    <link rel="stylesheet" href="http://127.0.0.1:8000/vendor/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="http://127.0.0.1:8000/css/app.css">
+    <link rel="stylesheet" href="http://127.0.0.1:8000/css/fixes.css">
+    <link rel="stylesheet" href="http://127.0.0.1:8000/css/bootstrap-overrides.css">
+</head>
+<body class="guest-shell">
+    <main class="login-page">
+    <section class="login-story">
+        <div class="login-brand"><span class="brand-mark">UP</span><span><strong>UniPortal</strong><small>CỔNG THÔNG TIN SINH VIÊN</small></span></div>
+        <div class="story-copy">
+            <span class="eyebrow light">HỌC VỤ TRỰC TUYẾN</span>
+            <h1>Một nơi cho toàn bộ hành trình học tập.</h1>
+            <p>Tra cứu học kỳ, đăng ký học phần, theo dõi học phí và quản lý thông tin cá nhân trên cùng một hệ thống.</p>
+        </div>
+        <p class="story-foot">HỌC KỲ 1 · NĂM HỌC 2026–2027</p>
+    </section>
+    <section class="login-panel">
+        <form class="login-card card shadow-sm" data-testid="login-form" method="post" action="http://127.0.0.1:8000/login" novalidate="">
+            <input type="hidden" name="_token" value="NlSHUkcBXc68byMezTWgQ24lUo6spDE9z8qmaAmf" autocomplete="off">            <span class="eyebrow">ĐĂNG NHẬP HỆ THỐNG</span>
+            <h2>Chào mừng trở lại</h2>
+            <p class="muted">Đăng nhập bằng tài khoản sinh viên hoặc giảng viên được cấp.</p>
+                        <div class="alert alert-danger danger compact" data-testid="login-error" role="alert">Vui lòng nhập thông tin username</div>            <label>Tên đăng nhập hoặc email<input class="form-control" data-testid="login-username" name="login" value="" autocomplete="username" required="" autofocus="" aria-invalid="true"></label>
+            <label>Mật khẩu<input class="form-control" data-testid="login-password" type="password" name="password" autocomplete="current-password" required="" aria-invalid="true"></label>
+            <label class="check"><input class="form-check-input" type="checkbox" name="remember" value="1"><span>Ghi nhớ phiên đăng nhập</span></label>
+            <button class="btn btn-primary btn-lg primary wide" data-testid="login-submit" type="submit">Đăng nhập <span>→</span></button>
+        </form>
+    </section>
+</main>
+
+
+</body></html>
