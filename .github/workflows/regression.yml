@@ -41,3 +41,5 @@ jobs:
 
       - name: Run student regression tests
         run: php artisan test tests/Regression
+      - name: Run integration tests
+        run: php artisan test tests/Integration
