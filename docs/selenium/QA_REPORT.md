@@ -6,7 +6,7 @@ Expected Result được đối chiếu với SRS chính thức do người dùn
 
 ## Kết quả
 
-Không có E2E scenario nào được thực thi trong workspace do thiếu Laravel `vendor/`, root `.env`, app server và database Selenium được cấu hình. Do đó không có kết luận PASS hoặc bug được tái hiện; xem [execution report](TEST_EXECUTION_REPORT.md) để biết trạng thái collection và blocker cụ thể.
+Không có E2E scenario nào được thực thi trong workspace do thiếu Laravel `vendor/`, root `.env`, `selenium/.env`, app server và database Selenium được cấu hình. Dù đã kiểm tra source archive, nó không cung cấp config runtime hoặc dependencies; xác nhận rằng tài khoản/DB tồn tại không đủ để session này truy cập an toàn khi không có endpoint và cấu hình kết nối để xác minh. Không kết nối, seed, reset hoặc migrate DB. Vì vậy không có kết luận PASS hoặc bug được tái hiện; xem [execution report](TEST_EXECUTION_REPORT.md) để biết blocker cụ thể.
 
 Đối chiếu tĩnh tìm thấy mismatch có điều kiện giữa SRS và các defect switch hiện có: thông báo identity không tồn tại (LG05), ngưỡng số lượng và độ dài nội dung “khác” (CE02). Các test giữ nguyên Expected Result của SRS; không nới lỏng để khớp defect pack. CE04 test kiểm tra duplicate tuần tự, còn race condition theo SRS chưa được chứng minh bằng Selenium. Chi tiết ở [bug log](BUG_LOG.md).
 
