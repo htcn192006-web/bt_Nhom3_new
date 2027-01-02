@@ -1,9 +1,4 @@
-"""
-Thay các giá trị None bằng selector HTML thực tế
-lấy từ Chrome DevTools của ứng dụng UniPortal.
-
-Không sử dụng selector minh họa khi chưa xác minh.
-"""
+"""Selectors verified against the UniPortal login and certificate views."""
 
 LOGIN = {
     "username": "[data-testid='login-username']",
@@ -16,6 +11,8 @@ LOGIN = {
 
 CERTIFICATE = {
     "form": "[data-testid='certificate-request-form']",
+    "student_code": "[data-testid='student-code']",
+    "student_name": "[data-testid='student-name']",
     "type": "[data-testid='certificate-type']",
     "purpose": "[data-testid='purpose']",
     "other_purpose": "[data-testid='other-purpose']",

@@ -1,27 +1,30 @@
 # Test execution report — Bài 2
 
-## Phạm vi
+## Baseline and scope
 
-- Login: LG01–LG07.
-- Giấy xác nhận: CE01–CE07 và GN01–GN03.
-- CE03 chạy ba đầu vào (`0`, `1.5`, `6`) và CE05 hai độ dài (`9`, `501`), vì vậy 17 mã case tạo 20 scenario executions.
+Expected results follow the supplied SRS `ktpm/SRS_BAI_2_DangNhap_GiayXacNhan.docx`. The suite covers LG01–LG07, CE01–CE07 and GN01–GN03. Parameterized tests create multiple pytest items for boundary values and submission combinations; the exact collection count is recorded below.
 
-## Kết quả kiểm tra trong workspace
+## Results in this workspace
 
-| Trạng thái | Số lượng | Ghi chú |
+| Status | Count | Meaning |
 |---|---:|---|
-| PASSED | 0 | Chưa thực thi scenario nào. |
-| FAILED | 0 | Không ghi nhận lỗi nghiệp vụ vì chưa chạy test trên ứng dụng. |
-| SKIPPED | 0 | Chưa chạy pytest scenario; không đánh dấu test chưa chạy thành skipped/pass. |
-| ERROR / môi trường | 0 | Chưa phát sinh test error; app prerequisite được xác định trước khi chạy suite. |
-| NOT RUN | 20 | 20 scenario execution chưa chạy do ứng dụng chưa sẵn sàng. |
+| PASSED | 0 | No SRS scenario was executed against the app. |
+| FAILED | 0 | No E2E assertion ran; this is not evidence of conformance. |
+| SKIPPED | 0 | Collection does not execute or skip scenarios. |
+| ERROR / environment | 0 | No app test run was attempted. |
+| NOT RUN | 47 | All collected parameterized items remain unexecuted due missing Laravel runtime prerequisites. |
 
-**Kiểm tra đã thực hiện:** `python -m pytest --collect-only -q` thu thập đủ 18 test; Chrome/WebDriver khởi chạy và mở `about:blank` thành công. Đây chỉ là kiểm tra collection/driver, không phải execution của test case.
+**Validation performed:** `python -m pytest --collect-only -q` collected 47 items (Python 3.14.0, pytest 9.2.0, Selenium 4.55.0); `python -m compileall -q selenium/config selenium/pages selenium/tests`; `php -l config/selenium.php` and `php -l database/seeders/SeleniumTestSeeder.php`; `git diff --check`; Chrome/WebDriver opened `about:blank` and exited cleanly. These checks validate collection, syntax and browser startup only, not SRS behavior.
 
-**Lý do chưa chạy E2E:** Chrome có sẵn nhưng Laravel không khởi động được vì `vendor/` và root `.env` không có, và endpoint `http://127.0.0.1:8000/login` không khả dụng. Không có fixture account/database để kiểm thử luồng nghiệp vụ. Không tạo `.env`, không migrate/seeding DB và không ghi nhận test fail do environment thành bug sản phẩm.
+**Attempt to enable E2E on 2027-01-02:** workspace inspection found root `.env`, `selenium/.env`, and `vendor/` absent; `http://127.0.0.1:8000/login` returned unavailable. The supplied outer RAR contains `source.rar`; its listing contains the source tree and `composer.lock`, but no root `.env`, `vendor/autoload.php`, or Selenium `.env`. No database connection name/host or synthetic account credentials are available in this workspace. The confirmed account and isolated test DB could therefore not be accessed or verified from this session. No database connection, seed, reset, migration, or Selenium E2E was attempted.
 
-Khi đủ prerequisite, cập nhật ngày, lệnh, phiên bản trình duyệt, base URL (không chứa thông tin xác thực) và số lượng mỗi trạng thái. Không ghi password, session/token, dữ liệu người học thật hoặc output HTML/screenshot có dữ liệu cá nhân vào báo cáo.
+The local runtimes are PHP 8.3.28 and Python 3.14.0; Selenium 4.55.0, Chrome 159.0.8154.113, and ChromeDriver 159.0.8154.112 were available. ChromeDriver successfully launched Chrome and opened `about:blank`, then exited cleanly. No app process was reachable. Do not create credentials, migrate, or seed against the application’s shared/default database to force a run. Chrome/WebDriver startup alone is not scenario execution.
 
-## Hạn chế
+**Repository automation safeguard:** `.github/workflows/auto-pr.yml` requests auto-merge after a successful `Regression` workflow. Because this follow-up must remain unmerged, no success-triggering remote Regression run was initiated; the PR will be kept as a draft. Local checks above are not a substitute for CI or E2E.
 
-Không tìm thấy SRS Bài 2 riêng trong snapshot repository. Kỳ vọng đã được rà soát với routes/views/controllers/service/schema hiện có; cần đối chiếu lại khi có tài liệu SRS chuẩn. Báo cáo không xem test bị lỗi môi trường/automation là bug nghiệp vụ và không đánh dấu case bỏ qua là pass.
+## Interpretation / remaining verification
+
+- For SRS reference behavior, configure `LAB_DEFECT_PACK=reference` in a local-only root `.env`. The checked-in `.env.example` selects the `classroom` pack; where its relevant defect switches are active, LG05 and the CE02 boundaries for 9-character `other_purpose`/quantity 6 should fail against the SRS by design. Do not change Expected Result to make those tests pass.
+- CE04 Selenium coverage verifies a sequential duplicate only. The SRS also requires protection under concurrent submission; that guarantee remains unverified by this suite.
+- Record actual run date, app revision, Python/Selenium/Chrome/ChromeDriver versions, base URL without credentials, PASSED/FAILED/SKIPPED/ERROR/NOT RUN counts and safe evidence locations after a controlled run.
+- Do not store passwords, session cookies, tokens, personal records, raw page source or unreviewed screenshots in reports/evidence.
